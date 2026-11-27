@@ -1,0 +1,30 @@
+name: Release
+
+# Se déclanche quand on pousse un tag qui commence par v
+# Solution trouvée sur : https://github.com/marketplace/actions/create-tag-release
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    name: Create Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@master
+      - name: Create Release
+        id: create_release
+        uses: actions/create-release@latest
+        env:
+          GITHUB_TOKEN ${{ secrets.GITHUB_TOKEN }}  # Token provided by Actions
+        with:
+          tag_name: ${{ github.ref }}
+          release_name: Release ${{ github.ref }}
+          body: |
+            Changes in this Release
+            - First Change
+            - Second Change
+          draft: false
+          prerelease: false
