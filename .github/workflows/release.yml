@@ -18,7 +18,7 @@ jobs:
         id: create_release
         uses: actions/create-release@latest
         env:
-          GITHUB_TOKEN ${{ secrets.GITHUB_TOKEN }}  # Token provided by Actions
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # Token provided by Actions
         with:
           tag_name: ${{ github.ref }}
           release_name: Release ${{ github.ref }}
